@@ -6,9 +6,8 @@ import { config, fields, collection } from "@keystatic/core";
 
 export default config({
   storage: {
-    // 'local' = simpan ke file di komputer, tidak butuh GitHub.
-    // Kalau nanti ingin edit langsung dari Vercel (production), ganti ke 'github'.
-    kind: "local",
+    kind: "github",
+    repo: "mochfauziar/web-personal",
   },
 
   ui: {
