@@ -6,8 +6,11 @@ import { config, fields, collection } from "@keystatic/core";
 
 export default config({
   storage: {
-    kind: "github",
-    repo: "mochfauziar/web-personal",
+    kind: "cloud",
+  },
+
+  cloud: {
+    project: "personal-web/web-personal",
   },
 
   ui: {
