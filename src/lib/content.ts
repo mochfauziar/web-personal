@@ -93,7 +93,7 @@ export function getAllProjects(): ProjectEntry[] {
         fs.readFileSync(path.join(dir, f), "utf8")
       );
       return {
-        slug: (data.slug as string) ?? slug,
+        slug,
         title: (data.title as string) ?? slug,
         year: (data.year as number) ?? 0,
         summary: (data.summary as string) ?? "",
@@ -112,33 +112,22 @@ export function getAllProjects(): ProjectEntry[] {
 }
 
 export function getProjectBySlug(slug: string): ProjectEntry | null {
-  const dir = path.join(contentRoot, "projects");
-  // Cari file yang slug frontmatter-nya cocok, atau nama file-nya cocok
-  const files = fs.existsSync(dir)
-    ? fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))
-    : [];
+  const file = path.join(contentRoot, "projects", `${slug}.mdx`);
+  if (!fs.existsSync(file)) return null;
 
-  for (const f of files) {
-    const { data, content } = matter(
-      fs.readFileSync(path.join(dir, f), "utf8")
-    );
-    const fileSlug = (data.slug as string) ?? f.replace(/\.mdx$/, "");
-    if (fileSlug === slug) {
-      return {
-        slug: fileSlug,
-        title: (data.title as string) ?? slug,
-        year: (data.year as number) ?? 0,
-        summary: (data.summary as string) ?? "",
-        tags: (data.tags as string[]) ?? [],
-        repo: (data.repo as string) ?? "",
-        demo: (data.demo as string) ?? "",
-        role: (data.role as string) ?? "",
-        featured: (data.featured as boolean) ?? false,
-        content,
-      };
-    }
-  }
-  return null;
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  return {
+    slug,
+    title: (data.title as string) ?? slug,
+    year: (data.year as number) ?? 0,
+    summary: (data.summary as string) ?? "",
+    tags: (data.tags as string[]) ?? [],
+    repo: (data.repo as string) ?? "",
+    demo: (data.demo as string) ?? "",
+    role: (data.role as string) ?? "",
+    featured: (data.featured as boolean) ?? false,
+    content,
+  };
 }
 
 // ---- Kompatibilitas blog ----
